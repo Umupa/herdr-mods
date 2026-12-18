@@ -7,6 +7,7 @@ Mods for [Herdr](https://herdr.dev). Each folder is one mod; install only the on
 | [Better Awake](better-awake/README.md) | A coffee cup in the status bar that keeps your computer awake while agents work |
 | [Better Icons](better-icons/README.md) | Repository avatars for spaces, colored logos for agents, an icon picker |
 | [Better Status](better-status/README.md) | CPU and memory, one line of your own, date and time |
+| [Tab Names](tab-names/README.md) | Tabs named after what runs in them |
 | [Tailscale Machines](tailscale-machines/README.md) | Add a machine from your tailnet, the local network or ssh config |
 
 [Skills](skills/README.md): herdr-dev and herdr-review, for running a team of agents from one session.

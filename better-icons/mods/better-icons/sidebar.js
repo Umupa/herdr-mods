@@ -16,6 +16,7 @@ import { MOD, KEY, AVATARS, AVATAR_AGE, owner, remoteUrl, choice } from "./model
 import { drawIcon, slot } from "./icon.js";
 import { downloadAvatar } from "./files.js";
 import { PICKER_WIDTH, PICKER_HEIGHT } from "./picker.js";
+import { PRStatusObserver, prAppearance } from "./pr-status.js";
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -69,6 +70,7 @@ export function tone(t, status) {
 export default class Spaces extends View {
   init(_props, cx) {
     this.git = {}; // where() -> { name, branch, ahead, behind, repo, linked }, null: not a repo
+    this.prs = new PRStatusObserver(); // better-icons: each repo space's PR, from gh
     this.checked = {}; // where() -> when it was last looked at
     this.unsure = new Set(); // where()s git couldn't answer for (a machine away)
     this.pending = new Set(); // where()s to look at next
@@ -96,9 +98,15 @@ export default class Spaces extends View {
     const now = Date.now();
     const sp = spaces();
     for (const s of sp) if (!this.shown.has(s.id)) this.born[s.id] ??= now;
-    const due = this.due(now, sp, panes());
+    const ps = panes();
+    const due = this.due(now, sp, ps);
     if (due.size) this.refreshGit(due, cx);
     this.fetchAvatars(now, cx); // better-icons
+    // better-icons: PRs for spaces on a branch, and each space's main space for the agents list.
+    const places = sp.map((s) => ({ s, k: where(s, ps) })).filter(({ k }) => this.git[k]?.branch && this.git[k].branch !== "(detached)")
+      .map(({ s, k }) => ({ machine: s.machine ?? null, folder: JSON.parse(k)[1], branch: this.git[k].branch }));
+    this.prs.refresh(places, cx);
+    this.publishParents(sp, ps);
     if (sp.some((s) => !this.shown.has(s.id)) || this.orderingDue(now)) cx.notify();
   }
 
@@ -283,6 +291,42 @@ export default class Spaces extends View {
       } catch {}
       if (this.watching.get(repo) === current) this.watching.delete(repo);
     });
+  }
+
+  // better-icons: tells Better Sidebar's agents list (a separate mod) which main space
+  // each space belongs to: the repo's open main checkout, else the repo's folder name.
+  // From munza/herdr-mods better-sidebar views/spaces.js publishParents (Apache-2.0).
+  publishParents(sp, ps) {
+    const known = sp.map((w) => ({ w, g: this.git[where(w, ps)] })).filter((r) => r.g);
+    const parents = {};
+    for (const { w, g } of known) {
+      const main = known.find((r) => r.g.repo === g.repo && !r.g.linked);
+      const folder = JSON.parse(g.repo)[1].replace(/\/\.git\/?$/, "").split("/").pop();
+      parents[w.id] = { key: g.repo, label: main?.w.name || folder };
+    }
+    const text = JSON.stringify(parents);
+    if (text === this.parentsText) return;
+    this.parentsText = text;
+    setShared("better-sidebar.space-parents", parents);
+  }
+
+  // better-icons: the space's PR at the row's right: icon and number in its state's color.
+  // Cmd-click opens it. From munza/herdr-mods better-sidebar prBadge (Apache-2.0).
+  prBadge(w, g, t) {
+    const key = where(w, panes());
+    const entry = this.prs.entries.get(key);
+    const pr = entry?.branch === g?.branch ? entry.prs[0] : null;
+    if (!pr) return null;
+    const status = prAppearance(pr, t);
+    const url = pr.url || `https://github.com/${pr.repository}/pull/${pr.number}`;
+    const link = (e) => window().platform === "macos" ? Boolean(e.modifiers?.platform) : Boolean(e.modifiers?.control || e.modifiers?.platform);
+    return h_flex().id(`space-pr-${w.id}`).flex_none().gap(3).items_center().text_size(11.5).text_color(status.color)
+      .tooltip(`${pr.repository}#${pr.number} · ${status.label}\n${pr.title}${entry.error ? "\n(may be stale)" : ""}\n${window().platform === "macos" ? "Cmd" : "Ctrl"}-click to open`)
+      .on_mouse_down("left", (e, cx) => { if (!link(e)) return; cx.stop_propagation(); this.pressed = null; this.over = null; })
+      .on_mouse_up("left", (e, cx) => { if (link(e)) cx.stop_propagation(); })
+      .on_click((e, cx) => { if (!link(e)) return; cx.stop_propagation(); cx.open_url(url); })
+      .child(svg(`mods/better-icons/icons/pr-${status.icon}.svg`).size(13).flex_none())
+      .child(status.ready ? `#${pr.number} ✓` : `#${pr.number}`);
   }
 
   // better-icons: the space menu with Icon…, and the icon dialog.
@@ -528,7 +572,8 @@ export default class Spaces extends View {
             .child(drawIcon(icon, 14))))
           .when(!tree && !icon && this.slot, el => el.child(slot(14)))
           .child(div().flex_shrink(0).max_w(150).truncate().text_color(t.foreground).child(w.name))
-          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1()),
+          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1())
+          .when(Boolean(g), (el) => { const b = this.prBadge(w, g, t); return b ? el.child(b) : el; }), // better-icons
       );
   }
 

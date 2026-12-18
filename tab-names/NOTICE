@@ -1,0 +1,6 @@
+Tab Names for Herdr
+
+mods/tab-names/names.js is munza/herdr-mods'
+better-tabs/mods/better-tabs/actions/names.js, https://github.com/munza/herdr-mods,
+Copyright 2026 Tawsif Aqib, licensed under Apache-2.0 (../LICENSE). Changes: its
+own shared key (tab-names.names) and no settings gate.

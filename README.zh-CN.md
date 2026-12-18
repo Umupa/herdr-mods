@@ -7,6 +7,7 @@
 | [Better Awake](better-awake/README.zh-CN.md) | 状态栏上的咖啡杯，agent 干活时电脑不睡 |
 | [Better Icons](better-icons/README.zh-CN.md) | 空间显示仓库头像，agent 显示彩色标志，可自选图标 |
 | [Better Status](better-status/README.zh-CN.md) | CPU 和内存、一句你自己的话、日期时间 |
+| [Tab Names](tab-names/README.zh-CN.md) | tab 按里面跑的东西自动命名 |
 | [Tailscale Machines](tailscale-machines/README.zh-CN.md) | 从 tailnet、局域网或 ssh config 里选机器添加 |
 
 [Skills](skills/README.zh-CN.md)：herdr-dev 和 herdr-review，用一个会话带一群 agent 干活。
