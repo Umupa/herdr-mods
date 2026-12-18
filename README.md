@@ -4,6 +4,7 @@ Mods for [Herdr](https://herdr.dev). Each folder is one mod; install only the on
 
 | Mod | |
 |---|---|
+| [Better Alerts](better-alerts/README.md) | System notifications when an agent needs you or finishes, from munza/herdr-mods |
 | [Better Awake](better-awake/README.md) | A coffee cup in the status bar that keeps your computer awake while agents work |
 | [Better Icons](better-icons/README.md) | Repository avatars for spaces, colored logos for agents, an icon picker |
 | [Better Status](better-status/README.md) | CPU and memory, one line of your own, date and time |

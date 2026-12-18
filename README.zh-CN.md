@@ -4,6 +4,7 @@
 
 | Mod | |
 |---|---|
+| [Better Alerts](better-alerts/README.zh-CN.md) | agent 需要你或做完时弹系统通知，来自 munza/herdr-mods |
 | [Better Awake](better-awake/README.zh-CN.md) | 状态栏上的咖啡杯，agent 干活时电脑不睡 |
 | [Better Icons](better-icons/README.zh-CN.md) | 空间显示仓库头像，agent 显示彩色标志，可自选图标 |
 | [Better Status](better-status/README.zh-CN.md) | CPU 和内存、一句你自己的话、日期时间 |
