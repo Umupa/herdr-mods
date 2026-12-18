@@ -14,7 +14,7 @@
 安装 Herdr mod https://github.com/Umupa/herdr-mods/tree/main/tailscale-machines：
 把 mods/ 下的两个文件夹复制到 ~/.config/herdr-app/mods/，分别用 herdr-app check 检查，
 在我的 keys.json 里把 cmd-shift-m 绑定到 "mod.open:tailscale-machines"，
-再把我布局里 sidebar-footer 那一块的 mod 改成 "tailscale-footer"。
+再把我布局里 sidebar-footer 那一块的 mod 改成 "tailscale-footer"，高 37px。
 ```
 
 ---

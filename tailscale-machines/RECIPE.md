@@ -28,7 +28,7 @@ A dialog that replaces typing in Herdr's Add a machine: it lists computers found
 
 - `mods/tailscale-machines/main.js`, `mod.json`, `icons/` (Lucide `laptop`, `wifi`, `refresh-cw`, `square-terminal`, `key-round`; own `tailnet.svg`; Herdr's `workspace-chrome` `server`, `spinner`, `circle-check`).
 - herdr: `hc`, `exec`, `home`, `readTextFile`, `theme`, `props`, `closeOverlay`, `run`, `window`. gpui-base: `InputState`/`Input`, `TextView`, `ScrollHandle`.
-- Opened by `mod.open tailscale-machines` (`keys.json`: `cmd-shift-m`), and by the sidebar footer's Add machine through `mods/tailscale-footer`: `mod.clone workspace-chrome` with that row's `mod.open` name changed, used as the layout's `sidebar-footer` block (`props: {footer: true}`).
+- Opened by `mod.open tailscale-machines` (`keys.json`: `cmd-shift-m`), and by the sidebar footer's Add machine through `mods/tailscale-footer`: `mod.clone workspace-chrome` with that row's `mod.open` name changed, used as the layout's `sidebar-footer` block (`props: {footer: true}`, 37px): one line, Settings at the left, Add machine at the right, icons from `workspace-chrome`.
 
 **Watch out:**
 

@@ -5,6 +5,7 @@ Recognizable icons for [Herdr](https://herdr.dev).
 - Spaces show their repository owner's avatar
 - Agents show their own logos, in color
 - A space on a branch with a pull request shows its number, colored by state
+- Tabs wrap onto more lines; drag one to move it
 - Click a space's icon to pick one of 21 glyphs in 8 colors, or your own image
 
 ## Install

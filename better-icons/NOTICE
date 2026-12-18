@@ -28,4 +28,6 @@ better-sidebar/mods/better-sidebar/git/pr-status.js, unchanged, and the
 publishParents and prBadge methods in mods/better-icons/sidebar.js adapt that
 mod's views/spaces.js, https://github.com/munza/herdr-mods, Copyright 2026
 Tawsif Aqib, licensed under Apache-2.0 (../LICENSE). mods/better-icons/icons/pr-*.svg
-are that mod's pull-request, merged, closed and draft icons.
+are that mod's pull-request, merged, closed and draft icons. The wrapping and
+dragging in mods/better-icons/tabbar.js adapt munza/herdr-mods'
+better-tabs/mods/better-tabs/views/tab-bar.js and views/drags.js.
