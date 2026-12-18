@@ -3,7 +3,7 @@ Tailscale Machines for Herdr
 mods/tailscale-machines/main.js adapts the ssh config reading and the add /
 error handling of herdr-app's defaults/mods/machine-add/main.js at herdr-app
 0.1.15 (commit 17eac390c346a731ba1ac14816ad91dc7cd2209b),
-https://github.com/herdrdev/herdr-app, licensed under Apache-2.0 (LICENSE).
+https://github.com/herdrdev/herdr-app, licensed under Apache-2.0 (../LICENSE).
 
 mods/tailscale-footer/main.js is herdr-app 0.1.15's
 defaults/mods/workspace-chrome/main.js (same commit) with its footer's Add

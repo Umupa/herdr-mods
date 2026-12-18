@@ -1,4 +1,5 @@
-.cache/
 .DS_Store
+.cache/
 gpui-kit.d.ts
+herdr.d.ts
 jsconfig.json
